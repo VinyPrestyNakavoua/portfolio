@@ -19,6 +19,11 @@ export const navLinks = [
   { id: "contact", label: "Contact" },
 ];
 
+export const cv = {
+  path: "/CV_Viny_NAKAVOUA.pdf",
+  downloadName: "CV_Viny_NAKAVOUA.pdf",
+};
+
 export const socialLinks = [
   {
     name: "GitHub",
@@ -279,5 +284,11 @@ export const ui = {
   },
   sidebar: {
     toggleMenu: "Toggle navigation menu",
+  },
+  cv: {
+    view: "View CV",
+    download: "Download",
+    ariaView: "Open CV in a new tab",
+    ariaDownload: "Download CV as PDF",
   },
 };

@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
+import CvLinks from "./CvLinks";
 import { SocialIcon } from "./Icons";
 
 export default function Hero({ data }) {
-  const { personalInfo, socialLinks, ui } = data;
+  const { personalInfo, socialLinks, cv, ui } = data;
 
   return (
     <section
@@ -49,20 +50,23 @@ export default function Hero({ data }) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.4 }}
-        className="mt-10 flex flex-wrap gap-4"
+        className="mt-10 flex flex-col gap-4"
       >
-        {socialLinks.map((link) => (
-          <a
-            key={link.name}
-            href={link.url}
-            target={link.icon === "email" ? undefined : "_blank"}
-            rel={link.icon === "email" ? undefined : "noopener noreferrer"}
-            className="inline-flex items-center gap-2 px-6 py-3 border border-green text-green font-mono text-sm rounded hover:bg-green-tint transition-colors duration-300"
-          >
-            <SocialIcon icon={link.icon} className="w-4 h-4" />
-            {link.name}
-          </a>
-        ))}
+        <div className="flex flex-wrap gap-4">
+          {socialLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.url}
+              target={link.icon === "email" ? undefined : "_blank"}
+              rel={link.icon === "email" ? undefined : "noopener noreferrer"}
+              className="inline-flex items-center gap-2 px-6 py-3 border border-green text-green font-mono text-sm rounded hover:bg-green-tint transition-colors duration-300"
+            >
+              <SocialIcon icon={link.icon} className="w-4 h-4" />
+              {link.name}
+            </a>
+          ))}
+        </div>
+        <CvLinks cv={cv} ui={ui} variant="buttons" />
       </motion.div>
     </section>
   );

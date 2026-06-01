@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { scrollToSection } from "../hooks/useActiveSection";
 import { SocialIcon } from "./Icons";
+import CvLinks from "./CvLinks";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Sidebar({
@@ -11,7 +12,7 @@ export default function Sidebar({
   mobileMenuOpen,
   setMobileMenuOpen,
 }) {
-  const { personalInfo, navLinks, socialLinks, ui } = data;
+  const { personalInfo, navLinks, socialLinks, cv, ui } = data;
 
   const handleNavClick = (id) => {
     scrollToSection(id);
@@ -81,6 +82,9 @@ export default function Sidebar({
               </li>
             ))}
           </ul>
+          <div className="px-6 pb-4 border-t border-slate/10 pt-4">
+            <CvLinks cv={cv} ui={ui} variant="compact" />
+          </div>
         </motion.nav>
       </header>
 
@@ -133,8 +137,9 @@ export default function Sidebar({
             </ul>
           </nav>
 
-          <div className="mt-10">
+          <div className="mt-10 space-y-6">
             <LanguageSwitcher lang={lang} setLang={setLang} ui={ui} />
+            <CvLinks cv={cv} ui={ui} variant="compact" />
           </div>
         </div>
 
