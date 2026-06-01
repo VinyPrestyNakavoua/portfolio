@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { projects } from "../data/data";
 import { ExternalLinkIcon, FolderIcon } from "./Icons";
 
 const fadeIn = {
@@ -7,7 +6,9 @@ const fadeIn = {
   visible: { opacity: 1, y: 0 },
 };
 
-export default function Projects() {
+export default function Projects({ data }) {
+  const { projects, ui } = data;
+
   return (
     <section id="projects" className="mb-32 scroll-mt-24">
       <motion.div
@@ -19,7 +20,7 @@ export default function Projects() {
       >
         <h2 className="flex items-center gap-4 text-2xl font-semibold text-lightest-slate mb-12">
           <span className="font-mono text-green text-lg">03.</span>
-          Projects
+          {ui.sections.projects}
           <span className="hidden sm:block flex-1 h-px bg-slate/30 max-w-xs" />
         </h2>
 
@@ -39,7 +40,7 @@ export default function Projects() {
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`View ${project.title} on GitHub`}
+                  aria-label={ui.projects.viewAria(project.title)}
                   className="text-slate hover:text-green transition-colors duration-300"
                 >
                   <ExternalLinkIcon className="w-5 h-5" />
@@ -72,10 +73,7 @@ export default function Projects() {
 
               <ul className="flex flex-wrap gap-3 mb-5">
                 {project.stack.map((tech) => (
-                  <li
-                    key={tech}
-                    className="font-mono text-xs text-slate"
-                  >
+                  <li key={tech} className="font-mono text-xs text-slate">
                     {tech}
                   </li>
                 ))}
@@ -87,7 +85,7 @@ export default function Projects() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 font-mono text-sm text-green hover:underline underline-offset-4 transition-all duration-300"
               >
-                View on GitHub
+                {ui.projects.viewOnGitHub}
                 <ExternalLinkIcon className="w-3.5 h-3.5" />
               </a>
             </motion.article>

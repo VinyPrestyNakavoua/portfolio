@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
-import { experience } from "../data/data";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0 },
 };
 
-export default function Experience() {
+export default function Experience({ data }) {
+  const { experience, ui } = data;
+
   return (
     <section id="experience" className="mb-32 scroll-mt-24">
       <motion.div
@@ -18,7 +19,7 @@ export default function Experience() {
       >
         <h2 className="flex items-center gap-4 text-2xl font-semibold text-lightest-slate mb-12">
           <span className="font-mono text-green text-lg">02.</span>
-          Experience
+          {ui.sections.experience}
           <span className="hidden sm:block flex-1 h-px bg-slate/30 max-w-xs" />
         </h2>
 

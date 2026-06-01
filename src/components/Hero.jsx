@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
-import { personalInfo, socialLinks } from "../data/data";
 import { SocialIcon } from "./Icons";
 
-export default function Hero() {
+export default function Hero({ data }) {
+  const { personalInfo, socialLinks, ui } = data;
+
   return (
     <section
       id="hero"
@@ -14,7 +15,7 @@ export default function Hero() {
         transition={{ duration: 0.5 }}
         className="font-mono text-green text-sm mb-4"
       >
-        Hi, my name is
+        {ui.heroGreeting}
       </motion.p>
 
       <motion.h1

@@ -1,9 +1,18 @@
 import { motion } from "framer-motion";
-import { navLinks, personalInfo, socialLinks } from "../data/data";
 import { scrollToSection } from "../hooks/useActiveSection";
 import { SocialIcon } from "./Icons";
+import LanguageSwitcher from "./LanguageSwitcher";
 
-export default function Sidebar({ activeSection, mobileMenuOpen, setMobileMenuOpen }) {
+export default function Sidebar({
+  data,
+  lang,
+  setLang,
+  activeSection,
+  mobileMenuOpen,
+  setMobileMenuOpen,
+}) {
+  const { personalInfo, navLinks, socialLinks, ui } = data;
+
   const handleNavClick = (id) => {
     scrollToSection(id);
     setMobileMenuOpen(false);
@@ -20,33 +29,39 @@ export default function Sidebar({ activeSection, mobileMenuOpen, setMobileMenuOp
           >
             VPN
           </button>
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle navigation menu"
-            className="relative w-7 h-7 flex flex-col justify-center items-center gap-1.5"
-          >
-            <span
-              className={`block w-6 h-0.5 bg-green transition-all duration-300 ${
-                mobileMenuOpen ? "rotate-45 translate-y-2" : ""
-              }`}
-            />
-            <span
-              className={`block w-6 h-0.5 bg-green transition-all duration-300 ${
-                mobileMenuOpen ? "opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`block w-6 h-0.5 bg-green transition-all duration-300 ${
-                mobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
-              }`}
-            />
-          </button>
+          <div className="flex items-center gap-4">
+            <LanguageSwitcher lang={lang} setLang={setLang} ui={ui} />
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={ui.sidebar.toggleMenu}
+              className="relative w-7 h-7 flex flex-col justify-center items-center gap-1.5"
+            >
+              <span
+                className={`block w-6 h-0.5 bg-green transition-all duration-300 ${
+                  mobileMenuOpen ? "rotate-45 translate-y-2" : ""
+                }`}
+              />
+              <span
+                className={`block w-6 h-0.5 bg-green transition-all duration-300 ${
+                  mobileMenuOpen ? "opacity-0" : ""
+                }`}
+              />
+              <span
+                className={`block w-6 h-0.5 bg-green transition-all duration-300 ${
+                  mobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
+                }`}
+              />
+            </button>
+          </div>
         </div>
 
-        {/* Mobile menu overlay */}
         <motion.nav
           initial={false}
-          animate={mobileMenuOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+          animate={
+            mobileMenuOpen
+              ? { height: "auto", opacity: 1 }
+              : { height: 0, opacity: 0 }
+          }
           className="overflow-hidden border-t border-slate/10"
         >
           <ul className="px-6 py-4 space-y-4">
@@ -60,9 +75,7 @@ export default function Sidebar({ activeSection, mobileMenuOpen, setMobileMenuOp
                       : "text-slate hover:text-green"
                   }`}
                 >
-                  <span className="text-green text-xs">
-                    0{index + 1}.
-                  </span>
+                  <span className="text-green text-xs">0{index + 1}.</span>
                   {link.label}
                 </button>
               </li>
@@ -87,9 +100,7 @@ export default function Sidebar({ activeSection, mobileMenuOpen, setMobileMenuOp
             <h2 className="text-lg text-slate font-medium leading-snug mb-2">
               {personalInfo.title}
             </h2>
-            <p className="font-mono text-sm text-green">
-              {personalInfo.subtitle}
-            </p>
+            <p className="font-mono text-sm text-green">{personalInfo.subtitle}</p>
           </motion.div>
 
           <nav className="mt-16">
@@ -121,6 +132,10 @@ export default function Sidebar({ activeSection, mobileMenuOpen, setMobileMenuOp
               ))}
             </ul>
           </nav>
+
+          <div className="mt-10">
+            <LanguageSwitcher lang={lang} setLang={setLang} ui={ui} />
+          </div>
         </div>
 
         <motion.ul

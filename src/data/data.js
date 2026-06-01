@@ -225,23 +225,59 @@ export const education = [
 
 export const contactLinks = [
   {
+    id: "email",
     label: "Email",
     value: personalInfo.email,
     url: `mailto:${personalInfo.email}`,
   },
   {
+    id: "linkedin",
     label: "LinkedIn",
     value: "viny-presty-nakavoua",
     url: personalInfo.linkedin,
   },
   {
+    id: "github",
     label: "GitHub",
     value: "VinyPrestyNakavoua",
     url: personalInfo.github,
   },
   {
+    id: "phone",
     label: "Phone",
     value: personalInfo.phone,
     url: `tel:${personalInfo.phone.replace(/\s/g, "")}`,
   },
 ];
+
+export const ui = {
+  heroGreeting: "Hi, my name is",
+  sections: {
+    about: "About Me",
+    experience: "Experience",
+    projects: "Projects",
+    education: "Education",
+    contact: {
+      eyebrow: "05. What's Next?",
+      title: "Get In Touch",
+      description:
+        "I'm currently preparing for ENSAI and open to opportunities in data science, applied statistics, and quantitative finance. Whether you have a question or just want to say hi, my inbox is always open.",
+      cta: "Say Hello",
+    },
+  },
+  projects: {
+    viewOnGitHub: "View on GitHub",
+    viewAria: (title) => `View ${title} on GitHub`,
+  },
+  footer: {
+    builtWith: "Built with React, Tailwind CSS & Vite. Designed by",
+  },
+  language: {
+    label: "Language",
+    en: "EN",
+    fr: "FR",
+  },
+  sidebar: {
+    toggleMenu: "Toggle navigation menu",
+  },
+};

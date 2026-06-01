@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
-import { education } from "../data/data";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0 },
 };
 
-export default function Education() {
+export default function Education({ data }) {
+  const { education, ui } = data;
+
   return (
     <section id="education" className="mb-32 scroll-mt-24">
       <motion.div
@@ -18,7 +19,7 @@ export default function Education() {
       >
         <h2 className="flex items-center gap-4 text-2xl font-semibold text-lightest-slate mb-12">
           <span className="font-mono text-green text-lg">04.</span>
-          Education
+          {ui.sections.education}
           <span className="hidden sm:block flex-1 h-px bg-slate/30 max-w-xs" />
         </h2>
 
@@ -51,16 +52,12 @@ export default function Education() {
                   </span>
                 </div>
 
-                <p className="font-mono text-sm text-green mb-2">
-                  {item.school}
-                </p>
+                <p className="font-mono text-sm text-green mb-2">{item.school}</p>
 
                 {(item.grade || item.distinction) && (
                   <p className="text-slate text-sm">
                     {item.distinction && (
-                      <span className="text-lightest-slate">
-                        {item.distinction}
-                      </span>
+                      <span className="text-lightest-slate">{item.distinction}</span>
                     )}
                     {item.grade && (
                       <span>

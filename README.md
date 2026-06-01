@@ -10,7 +10,8 @@ A modern, professional portfolio website built with **React**, **Tailwind CSS**,
 - Active section highlighting via `IntersectionObserver`
 - Subtle scroll animations powered by Framer Motion
 - Fully responsive layout (mobile + desktop)
-- Centralized content in `src/data/data.js`
+- Centralized bilingual content in `src/data/data.js` (EN) and `src/data/data.fr.js` (FR)
+- EN/FR language switcher in the sidebar (no page reload)
 
 ## Tech Stack
 
@@ -70,7 +71,9 @@ portfolio/
 │   │   ├── Projects.jsx
 │   │   └── Sidebar.jsx
 │   ├── data/
-│   │   └── data.js          # All portfolio content
+│   │   ├── data.js          # English content
+│   │   ├── data.fr.js       # French content
+│   │   └── index.js         # getData(lang) helper
 │   ├── hooks/
 │   │   └── useActiveSection.js
 │   ├── App.jsx
@@ -93,7 +96,7 @@ The included `vercel.json` handles SPA routing.
 
 ## Customization
 
-All personal information, experience, projects, education, and skills are defined in `src/data/data.js`. Update that file to modify portfolio content without touching component logic.
+All personal information, experience, projects, education, and skills are defined in `src/data/data.js` (English) and `src/data/data.fr.js` (French). Update those files to modify portfolio content without touching component logic. The active language is managed with `useState` in `Layout.jsx`.
 
 ## License
 
